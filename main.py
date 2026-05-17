@@ -1,69 +1,62 @@
-# main.py
-
 import time
 
-from sha1_core import sha1
 from sha256_module import sha256_hash
 from verification import verify_data
 from file_handler import read_file
 from collision_demo import collision_demo
+from risk_analysis import risk_level
+from avalanche import bit_difference
 
-print("\n========== SECURE HASHING SYSTEM ==========")
+print("\n========== SECURE HASH MONITORING SYSTEM ==========")
 
-print("\n1. Text Message Verification")
-print("2. File Verification")
+print("\n1. Verify Text Message")
+print("2. Verify File")
 
-choice = input("\nEnter your choice: ")
+choice = input("\nChoose an option: ")
 
-# =====================================================
-# TEXT MESSAGE OPTION
-# =====================================================
-
+# Text verification section
 if choice == "1":
 
     message = input("\nEnter Message: ")
 
-    print("\n========== GENERATED HASHES ==========")
+    print("\n========== GENERATED HASH ==========")
 
-    sha1_value = sha1(message)
-    sha256_value = sha256_hash(message)
+    hash_value = sha256_hash(message)
 
-    print("\nSHA-1   :", sha1_value)
-    print("SHA-256 :", sha256_value)
+    print("\nSHA-256 :", hash_value)
 
-    print("\n========== PERFORMANCE ANALYSIS ==========")
+    print("\n========== PERFORMANCE CHECK ==========")
 
     large_message = message * 1000
-
-    start = time.time()
-    sha1(large_message)
-    end = time.time()
-
-    print("\nSHA-1 Time   :", end - start, "seconds")
 
     start = time.time()
     sha256_hash(large_message)
     end = time.time()
 
-    print("SHA-256 Time :", end - start, "seconds")
+    print("\nSHA-256 Execution Time :", end - start, "seconds")
 
     print("\n========== AVALANCHE EFFECT ==========")
 
     modified_message = message + "!"
 
-    print("\nOriginal Message :", message)
-    print("Modified Message :", modified_message)
+    original_hash = sha256_hash(message)
+    modified_hash = sha256_hash(modified_message)
 
-    print("\nOriginal SHA-1 :", sha1(message))
-    print("Modified SHA-1 :", sha1(modified_message))
+    print("\nOriginal Hash :", original_hash)
+    print("Modified Hash :", modified_hash)
 
-    print("\nOriginal SHA-256 :", sha256_hash(message))
-    print("Modified SHA-256 :", sha256_hash(modified_message))
+    difference = bit_difference(original_hash, modified_hash)
 
-    print("\n========== VERIFICATION ==========")
+    print("\nHash Difference :", difference, "%")
+
+    print("\n========== RISK ANALYSIS ==========")
+
+    print("Risk Level :", risk_level(difference))
+
+    print("\n========== INTEGRITY VERIFICATION ==========")
 
     modify = input(
-        "\nModify message before verification? (yes/no): "
+        "\nSimulate message tampering? (yes/no): "
     )
 
     if modify.lower() == "yes":
@@ -73,10 +66,7 @@ if choice == "1":
 
     verify_data(message, received_message)
 
-# =====================================================
-# FILE VERIFICATION OPTION
-# =====================================================
-
+# File verification section
 elif choice == "2":
 
     filename = input("\nEnter file name: ")
@@ -85,24 +75,17 @@ elif choice == "2":
 
     if file_data:
 
-        print("\n========== FILE HASHES ==========")
+        print("\n========== FILE HASH ==========")
 
-        print("\nSHA-1   :", sha1(file_data))
-        print("SHA-256 :", sha256_hash(file_data))
+        print("\nSHA-256 :", sha256_hash(file_data))
 
-        print("\n========== PERFORMANCE ANALYSIS ==========")
-
-        start = time.time()
-        sha1(file_data)
-        end = time.time()
-
-        print("\nSHA-1 Time   :", end - start, "seconds")
+        print("\n========== PERFORMANCE CHECK ==========")
 
         start = time.time()
         sha256_hash(file_data)
         end = time.time()
 
-        print("SHA-256 Time :", end - start, "seconds")
+        print("\nSHA-256 Execution Time :", end - start, "seconds")
 
         print("\n========== FILE VERIFICATION ==========")
 
@@ -119,7 +102,7 @@ elif choice == "2":
 
 else:
 
-    print("\n Invalid Choice")
+    print("\nInvalid Choice")
 
 print("\n========== COLLISION ANALYSIS ==========")
 
@@ -135,5 +118,4 @@ else:
 
     print("\nCollision analysis skipped")
 
-
-print("\n========== PROJECT COMPLETED ==========")
+print("\n========== SYSTEM CHECK COMPLETE ==========")
